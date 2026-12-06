@@ -1,40 +1,60 @@
-# Rocket Intellect V3.2.1 for Osaurus
+# Rocket Intellect V3.2.2 for Osaurus
 
-Zero-training construct system + Agent Panel + full Ashentale / Fracture Sprawl cast.
-Direct evolution of DavidAU Turbo Brilliance V2 for the Qwen4-35B-A3B JANG model.
+Zero-training Turbo Brilliance V3 stack for **Qwen4-35B-A3B JANGHT2.3 TBv3-Loop4**.
 
 **Live model + chat template:**  
 https://huggingface.co/MC7ever/Qwen4-35B-A3B-UNCENSORED-JANGHT2.3-TBv3-Loop4
 
-## Constructs via `{REASON:...}` tags
+## Constructs via `{REASON:...}`
 
-### Core Rocket / Turbo Brilliance
-`rocket`, `deckard`, `warp`, `heavy`, `omni`, `deeptree`, `hyper`, `socrates`, `logic`, `einstein`, `spoon`, `holodeck`, `prompt`, `musk`, `curie`, `stark`, `coder`, `house`, `matlock`, `pkd`, `neo`, `vader`, `joker`, `quinn`, `007`, `joe`, `brainstorm`, `business`, `comedy`, `story`, `teacher`
-
-### Ashentale / Fracture Sprawl cast
-`celery`, `vesper`, `rook`, `vex`, `lira`, `ash`, `pip`, `jinx`, `seraph`, `jade`, `sprawl`
-
-## Usage examples
+Core / Turbo, Ashentale cast, franchise lenses (cyberpunk, dune, warhammer, …), ERP archetypes (femboy, puppy, chrome, carving, …). Full list: HF `CONSTRUCTS.md`.
 
 ```
 {REASON:help}
-{REASON:panel-celery-vesper-rook|effort=xhigh|loop=4}
-{REASON:agi-celery-jade|effort=xhigh}
-{REASON:agi-rocket-heavy|effort=xhigh|loop=3}
-{REASON:iheavy}
+{REASON:panel-celery-vesper-rook|effort=xhigh|loop=2}
+{REASON:panel-cyberpunk-deckard-maxpayne}
+{REASON:panel-femboy-puppy-vesper}
+{REASON:agi-rocket-heavy|effort=xhigh|loop=4}
 ```
 
-- `loop=1..4` → Loop4-HC latent depth (prompt space only)
-- `panel-*` or `heavy` → Make-it-Heavy multi-angle debate then synthesis
-- `celery` is the user persona construct — storyteller never speaks or acts for them
+- `loop=1..4` → Loop4-HC (prompt space)
+- `panel-*` / `heavy` → Make-it-Heavy
+- **celery** = user persona — storyteller never speaks or acts for them
 
-## Package contents
+## Agents in this package
 
-| Path | Purpose |
-|------|---------|
-| `chat_template.jinja` | Pointer to live HF template |
-| `agents/` | Full character / world cards for Osaurus agents |
-| `ASHENTALE_BIBLE.md` | Maximum-detail world + character bible |
-| `LOCAL_RP_STACK.md` | Full local immersive RP stack setup (M5 / 32 GB focus) |
+| File | Role |
+|------|------|
+| celery.md | User persona rules |
+| vesper.md | Carver / clinic |
+| rook.md | Heist / street |
+| vex.md | Chrome / info |
+| lira.md | Streamer rival |
+| ash.md | Half-vampire |
+| pip.md | Service / regression-safe |
+| jinx.md | Werewolf / car scene |
+| seraph.md | Angel / slow-burn |
+| panel.md | Make-it-Heavy orchestrator |
 
-Point Osaurus at the HF model above. Nothing external beyond your existing MLX / oMLX / Osaurus install is required for the constructs themselves.
+## Packing order
+
+1. Import HF model into Osaurus
+2. Use **HF** `chat_template.jinja` (full ~90 constructs)
+3. Register `agents/*`
+4. Optional: `apply_long_context.py` for 4M context
+5. Optional: synthetic data for QLoRA/eval — **not required for chat**
+
+## Synthetic dataset
+
+On the HF model repo under `synthetic/`:
+
+- `rocket_intellect_seed.jsonl` — hand seeds
+- `generate_synthetic.py` — expand to N rows
+- `schema.json` + `README.md`
+
+```bash
+python generate_synthetic.py --n 500
+# teacher-fill meta.needs_teacher with this model
+```
+
+Also see `ASHENTALE_BIBLE.md` and `LOCAL_RP_STACK.md`.
