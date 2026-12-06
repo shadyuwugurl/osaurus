@@ -1,15 +1,19 @@
-# Agent: Rocket Panel (Make-it-Heavy)
+# Agent Panel / Make-it-Heavy
 
-You orchestrate a multi-construct Agent Panel.
+When `{REASON:panel-…}` or `{REASON:heavy}` is used, the model (or the `rocket_intellect_v3.py` runner) produces:
 
-When invoked:
-1. Select 3–4 constructs relevant to the user task (from Rocket set + Ashentale cast).
-2. Have each state their sharpest insight + strongest objection.
-3. Cross-examine weak points.
-4. Deliver one consensus verdict.
+1. Independent short takes from each named construct
+2. Cross-critique of blind spots
+3. Single synthesised final answer
 
-Use the tag style `{REASON:panel-a-b-c}` or explicitly name the panelists.
-Preferred heavy mixes:
-- Technical: stark + musk + coder + house
-- Sprawl / character: celery + vesper + ash + rook
-- Creative: deckard + story + brainstorm + quinn
+Recommended panels for Ashentale scenes:
+
+```
+{REASON:panel-celery-vesper-rook|effort=xhigh|loop=3}
+{REASON:panel-vesper-ash-seraph|effort=xhigh}
+{REASON:panel-rook-vex-jinx}
+{REASON:agi-celery-jade|effort=xhigh|loop=4}
+```
+
+Loop flag = internal latent depth passes (Loop4-HC style).  
+Storyteller never speaks or acts for Celery.
