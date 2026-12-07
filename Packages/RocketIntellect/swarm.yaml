@@ -1,0 +1,29 @@
+# Rocket Intellect swarm config
+defaults:
+  base: http://127.0.0.1:1337/v1
+  model: local
+  effort: high
+
+roles:
+  orchestrator:
+    construct: rocket
+  builder:
+    construct: coder
+  skeptic:
+    construct: house
+  empiricist:
+    construct: curie
+  strategist:
+    construct: stark
+  storyteller:
+    construct: story
+  carver:
+    construct: vesper
+  world:
+    construct: sprawl
+
+panels:
+  ashentale_core: [vesper, rook, ash, seraph]
+  street: [rook, vex, jinx]
+  heavy_default: [coder, house, curie, stark]
+  creative: [story, brainstorm, comedy]

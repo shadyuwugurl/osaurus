@@ -1,19 +1,40 @@
-# Agent Panel / Make-it-Heavy
+# Agent Panel & Swarm
 
-When `{REASON:panel-…}` or `{REASON:heavy}` is used, the model (or the `rocket_intellect_v3.py` runner) produces:
+## Single-model panel (template-native)
 
-1. Independent short takes from each named construct
-2. Cross-critique of blind spots
-3. Single synthesised final answer
-
-Recommended panels for Ashentale scenes:
+Use tags already in `chat_template.jinja`:
 
 ```
+{REASON:panel}
+{REASON:heavy}
 {REASON:panel-celery-vesper-rook|effort=xhigh|loop=3}
-{REASON:panel-vesper-ash-seraph|effort=xhigh}
-{REASON:panel-rook-vex-jinx}
-{REASON:agi-celery-jade|effort=xhigh|loop=4}
+{REASON:agi-rocket-heavy}
+{REASON:agi-vesper-rook}
 ```
 
-Loop flag = internal latent depth passes (Loop4-HC style).  
-Storyteller never speaks or acts for Celery.
+The template expands these into multi-persona system instructions. One local model runs all roles sequentially then synthesizes.
+
+## Multi-model swarm (Osaurus + multiple backends)
+
+`swarm.yaml` + `rocket_swarm.py` (stdlib urllib) let you assign different constructs to different OpenAI-compatible endpoints.
+
+Workflow:
+1. User prompt → Orchestrator expands into sub-tasks
+2. Each agent called with `{REASON:<tag>}` system bias
+3. Orchestrator synthesizes final answer
+4. Storyteller never speaks for Celery
+
+## Recommended Ashentale panels
+
+```
+{REASON:panel-vesper-ash-seraph}
+{REASON:panel-rook-vex-jinx}
+{REASON:agi-celery-vesper|effort=xhigh|loop=4}
+{REASON:cyberpunk+vesper+chrome}
+```
+
+## Flags
+
+- `effort=low|medium|high|xhigh`
+- `loop=1..4`
+- New chat + one regen when switching heavy modes
